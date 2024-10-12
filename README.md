@@ -1,4 +1,4 @@
-lab0
+#README
 ### Imię i nazwisko
 Szymon Tyburczy
 
