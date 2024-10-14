@@ -1,6 +1,3 @@
-#README
-### Imię i nazwisko
-Szymon Tyburczy
 
 ### Grupa i godzina zajęć
 Grupa 13, godzina 13.15-14.45
@@ -13,3 +10,4 @@ SkibidiSigmaOhioRizzDawg
 
 
 Dodaję ten tekst, bo miałem coś dodać.
+
