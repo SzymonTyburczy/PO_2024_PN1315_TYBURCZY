@@ -9,15 +9,14 @@ public class OptionsParser {
         MoveDirection[] commands = new MoveDirection[args.length];
         int index = 0;
         for (String arg : args) {
-            MoveDirection move_direction =
-                    switch (arg) {
+            MoveDirection move_direction = switch (arg) {
                         case "f" -> MoveDirection.FORWARD;
                         case "b" -> MoveDirection.BACKWARD;
                         case "r" -> MoveDirection.RIGHT;
                         case "l" -> MoveDirection.LEFT;
-                        default -> MoveDirection.UNEXPECTEDVALUE;
+                        default -> null;
                     };
-            if (move_direction != MoveDirection.UNEXPECTEDVALUE) {
+            if (move_direction != null) {
                 commands[index] = move_direction;
                 index++;
             }
