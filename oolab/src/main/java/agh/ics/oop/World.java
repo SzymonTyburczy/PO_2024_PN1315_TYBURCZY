@@ -2,15 +2,17 @@ package agh.ics.oop;
 
 import agh.ics.oop.model.MoveDirection;
 
+import java.util.List;
+
 public class World {
     public static void main(String[] args) {
-        MoveDirection[] commands = OptionsParser.modify(args);
+        List <MoveDirection> commands = OptionsParser.modify(args);
         System.out.println("System wystartowal");
         World.run(commands);
         System.out.println("System zakonczyl dzialanie");
     }
 
-    public static void run(MoveDirection[] args) {
+    public static void run(List<MoveDirection> args) {
         System.out.println("Start");
         int i=0;
         for (MoveDirection arg : args) {
@@ -23,7 +25,7 @@ public class World {
                 default -> System.out.print("Nie ma takiej wartosci:" + arg);
             }
             i++;
-            if (args.length - i>0){
+            if (args.size() - i>0){
                 System.out.println(",");
             }
             else {
