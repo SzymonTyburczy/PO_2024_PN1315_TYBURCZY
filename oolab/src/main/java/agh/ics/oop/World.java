@@ -1,11 +1,12 @@
 package agh.ics.oop;
-
 import agh.ics.oop.model.MoveDirection;
+import java.util.List;
 import agh.ics.oop.model.Vector2d;
 import agh.ics.oop.model.MapDirection;
+
 public class World {
     public static void main(String[] args) {
-        MoveDirection[] commands = OptionsParser.modify(args);
+        List <MoveDirection> commands = OptionsParser.modify(args);
         System.out.println("System wystartowal");
         World.run(commands);
         System.out.println("System zakonczyl dzialanie\n");
@@ -23,7 +24,7 @@ public class World {
         System.out.println(direction.toUnitVector());
     }
 
-    public static void run(MoveDirection[] args) {
+    public static void run(List<MoveDirection> args) {
         System.out.println("Start");
         for (int i = 0; i < args.length; i++) {
             switch (args[i]) {
@@ -31,9 +32,11 @@ public class World {
                 case BACKWARD -> System.out.print("zwierzak idzie do tylu");
                 case RIGHT -> System.out.print("zwierzak idzie w prawo");
                 case LEFT -> System.out.print("zwierzak idzie w lewo");
+                default -> System.out.print("Nie ma takiej wartosci:" + arg);
             }
-            if (i < args.length - 1) {
-                System.out.println(", ");
+            i++;
+            if (args.size() - i>0){
+                System.out.println(",");
             }
         }
         System.out.println("\nStop");
