@@ -97,6 +97,8 @@ class RectangularMapTest {
         assertEquals(new Vector2d(3,3),animal2.getPosition());
     }
 
+    //ufam, że MapVisualizer działa poprawnie
+
     @Test
     void isInMapBoundsTest(){
         //given
