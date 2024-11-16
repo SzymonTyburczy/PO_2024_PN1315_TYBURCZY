@@ -18,8 +18,9 @@ public class Simulation {
         movesList = moves;
         for (Vector2d startingPosition : startingPositions) {
             Animal newAnimal = new Animal(startingPosition);
-            animalsList.add(newAnimal);
-            map.place(newAnimal);
+            if (map.place(newAnimal)){
+                animalsList.add(newAnimal);
+            }
         }
     }
 
