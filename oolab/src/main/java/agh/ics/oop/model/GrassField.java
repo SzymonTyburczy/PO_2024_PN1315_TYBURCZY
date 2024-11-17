@@ -16,23 +16,17 @@ public class GrassField extends AbstractWorldMap implements WorldMap {
         generateGrassFields(grassCount);
     }
 
-    private void generateGrassFields(int count) {
-        Random random = new Random();
-        Set<Vector2d> positions = new HashSet<>();
 
-        while (positions.size() < count) {
-            int x = random.nextInt((int) mapBoundary + 1);
-            int y = random.nextInt((int) mapBoundary + 1);
-            Vector2d position = new Vector2d(x, y);
-            positions.add(position);
+    private void generateGrassFields(int count) {
+        RandomPositionGenerator randomPositionGenerator = new RandomPositionGenerator((int) mapBoundary + 1, (int) mapBoundary + 1, count);
+
+        for (Vector2d position : randomPositionGenerator) {
+            grasses.put(position, new Grass(position));
             righttopBoundgrass = righttopBoundgrass.upperRight(position);
             leftdownBoundgrass = leftdownBoundgrass.lowerLeft(position);
         }
-
-        for (Vector2d position : positions) {
-            grasses.put(position, new Grass(position));
-        }
     }
+
 
     @Override
     public boolean isOccupied(Vector2d position) {
