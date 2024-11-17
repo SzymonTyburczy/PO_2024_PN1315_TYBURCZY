@@ -2,15 +2,16 @@ package agh.ics.oop.model;
 
 public enum MapDirection {
     NORTH,
-    SOUTH, WEST,
+    SOUTH,
+    WEST,
     EAST;
 
     public String toString() {
         return switch (this) {
-            case EAST -> "Wschód";
-            case WEST -> "Zachód";
-            case NORTH -> "Północ";
-            case SOUTH -> "Południe";
+            case EAST -> "E";
+            case WEST -> "W";
+            case NORTH -> "N";
+            case SOUTH -> "S";
             default -> "";
         };
     }
