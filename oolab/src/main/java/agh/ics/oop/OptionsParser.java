@@ -9,15 +9,12 @@ public class OptionsParser {
     public static List<MoveDirection> modify(String[] args) {
         List<MoveDirection> commands = new ArrayList<>();
         for (String arg : args) {
-            MoveDirection move_direction = switch (arg) {
-                case "f" -> MoveDirection.FORWARD;
-                case "b" -> MoveDirection.BACKWARD;
-                case "r" -> MoveDirection.RIGHT;
-                case "l" -> MoveDirection.LEFT;
-                default -> null;
-            };
-            if (move_direction != null) {
-                commands.add(move_direction);
+            switch (arg) {
+                case "f" -> commands.add(MoveDirection.FORWARD);
+                case "b" -> commands.add(MoveDirection.BACKWARD);
+                case "l" -> commands.add(MoveDirection.LEFT);
+                case "r" -> commands.add(MoveDirection.RIGHT);
+                default -> {throw new IllegalArgumentException("Illegal move specification: " + arg);}
             }
         }
         return commands;

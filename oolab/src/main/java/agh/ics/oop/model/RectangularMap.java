@@ -1,11 +1,12 @@
 package agh.ics.oop.model;
 
 public class RectangularMap extends AbstractWorldMap implements WorldMap {
-    private static final Vector2d LOWER_LEFT = new Vector2d(0, 0);
+    private final Vector2d lowerLeft;
     private final Vector2d upperRight;
 
     public RectangularMap(int width, int height) {
         upperRight = new Vector2d(width - 1, height - 1);
+        lowerLeft = new Vector2d(0, 0);
     }
 
     @Override
@@ -14,17 +15,12 @@ public class RectangularMap extends AbstractWorldMap implements WorldMap {
     }
 
     protected boolean isInMapBounds(Vector2d position) {
-        return position.follows(LOWER_LEFT) && position.precedes(upperRight);
+        return position.follows(lowerLeft) && position.precedes(upperRight);
     }
 
     @Override
-    protected Vector2d findLowerLeftBound() {
-        return LOWER_LEFT;
-    }
-
-    @Override
-    protected Vector2d findUpperRightBound() {
-        return upperRight;
+    public Boundary getCurrentBounds() {
+        return new Boundary(lowerLeft, upperRight);
     }
 
 }

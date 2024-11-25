@@ -12,7 +12,7 @@ class OptionsParserTest {
     @Test
     void modifyAllValidDirections() {
         //given
-        String[] validDirections = {"f", "b", "l", "r"};
+        String[] validDirections = {"f","b","l","r"};
         List<MoveDirection> expectedArray = List.of(MoveDirection.FORWARD, MoveDirection.BACKWARD, MoveDirection.LEFT, MoveDirection.RIGHT);
 
         // when
@@ -39,25 +39,22 @@ class OptionsParserTest {
     void modifyALLInvalidDirections() {
         //given
         String[] invalidDirections = {"x", "y", "z"};
-        List<MoveDirection> expectedArray = List.of();
-
-        //when
-        List<MoveDirection> parsedArray = OptionsParser.modify(invalidDirections);
 
         //then
-        assertEquals(expectedArray, parsedArray);
+        assertThrows(IllegalArgumentException.class, () -> {
+            OptionsParser.modify(invalidDirections);
+        });
     }
-
     @Test
     void modifyMixedDirections() {
         //given
-        String[] mixedDirections = {"x", "b", "y", "z", "f"};
-        List<MoveDirection> expectedArray = List.of(MoveDirection.BACKWARD, MoveDirection.FORWARD);
-
-        //when
-        List<MoveDirection> parsedArray = OptionsParser.modify(mixedDirections);
+        String[] mixedDirections = {"x","b","y","z","f"};
+        List<MoveDirection> expectedArray = List.of(MoveDirection.BACKWARD,MoveDirection.FORWARD);
 
         //then
-        assertEquals(expectedArray, parsedArray);
+        assertThrows(IllegalArgumentException.class, () -> {
+            OptionsParser.modify(mixedDirections);
+        });
     }
+
 }
