@@ -4,6 +4,7 @@ import agh.ics.oop.model.Animal;
 import agh.ics.oop.model.MoveDirection;
 import agh.ics.oop.model.Vector2d;
 import agh.ics.oop.model.WorldMap;
+import agh.ics.oop.exceptions.IncorrectPositionException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,14 +14,20 @@ public class Simulation {
     private List<MoveDirection> movesList;
     private final WorldMap map;
 
-    public Simulation(List<Vector2d> startingPositions, List<MoveDirection>moves, WorldMap newMap) {
+    public Simulation(List<Vector2d> startingPositions, List<MoveDirection> moves, WorldMap newMap) {
         map = newMap;
         movesList = moves;
         for (Vector2d startingPosition : startingPositions) {
-            Animal newAnimal = new Animal(startingPosition);
-            if (map.place(newAnimal)){
-                animalsList.add(newAnimal);
+            try {
+                Animal newAnimal = new Animal(startingPosition);
+                if (map.place(newAnimal)) {
+                    animalsList.add(newAnimal);
+                }
             }
+            catch (IncorrectPositionException e) {
+                System.out.println(e.getMessage());
+            }
+
         }
     }
 
@@ -29,10 +36,10 @@ public class Simulation {
     }
 
 
-    public void run(){
+    public void run() {
         int numberOfAnimals = animalsList.size();
-        for(int i = 0;i<movesList.size();i++){
-            int animalNumber = i%numberOfAnimals;
+        for (int i = 0; i < movesList.size(); i++) {
+            int animalNumber = i % numberOfAnimals;
             map.move(animalsList.get(animalNumber), movesList.get(i));
             System.out.println(map);
         }

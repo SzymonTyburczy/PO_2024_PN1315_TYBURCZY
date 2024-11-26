@@ -1,83 +1,70 @@
 package agh.ics.oop.model;
 
 import java.util.*;
-import java.util.List;
-public class GrassField extends AbstractWorldMap implements WorldMap {
 
-    private final Map<Vector2d, Grass> grasses = new HashMap<>();
-    private final double mapBoundary;
-    private Vector2d righttopBoundgrass = new Vector2d(0, 0);
-    private Vector2d leftdownBoundgrass = new Vector2d(65536, 65535);
-    private Vector2d righttopBoundanimals = new Vector2d(0, 0);
-    private Vector2d leftdownBoundanimals = new Vector2d(65536, 65535);
+public class GrassField extends AbstractWorldMap implements WorldMap{
+    private final Map<Vector2d,Grass> grassMap = new HashMap<Vector2d,Grass>();
+    private Vector2d grassBoundUpperRight;
+    private Vector2d grassBoundLowerLeft;
+    private Vector2d mapUpperRight;
+    private Vector2d mapLowerLeft;
+    private final Random generator = new Random();
 
-    public GrassField(int grassCount) {
-        this.mapBoundary = Math.sqrt(grassCount * 10);
-        generateGrassFields(grassCount);
+    public GrassField(int grassNumber) {
+        int generatorLimit = 1+(int) Math.sqrt(grassNumber*10);
+        grassBoundUpperRight = new Vector2d(0,0);
+        grassBoundLowerLeft = new Vector2d(generatorLimit,generatorLimit);
+        placeGrass(grassNumber,generatorLimit);
     }
 
-    private void generateGrassFields(int count) {
-        Random random = new Random();
-        Set<Vector2d> positions = new HashSet<>();
-
-        while (positions.size() < count) {
-            int x = random.nextInt((int) mapBoundary + 1);
-            int y = random.nextInt((int) mapBoundary + 1);
-            Vector2d position = new Vector2d(x, y);
-            positions.add(position);
-            righttopBoundgrass = righttopBoundgrass.upperRight(position);
-            leftdownBoundgrass = leftdownBoundgrass.lowerLeft(position);
-        }
-
-        for (Vector2d position : positions) {
-            grasses.put(position, new Grass(position));
+    private void placeGrass(int grassNumber, int generatorLimit) {
+        while (grassMap.size()<grassNumber){
+            int x =generator.nextInt(generatorLimit);
+            int y =generator.nextInt(generatorLimit);
+            Vector2d newGrassPosition = new Vector2d(x,y);
+            if (!grassMap.containsKey(newGrassPosition)){
+                grassMap.put(newGrassPosition,new Grass(newGrassPosition));
+                grassBoundUpperRight = grassBoundUpperRight.upperRight(newGrassPosition);
+                grassBoundLowerLeft = grassBoundLowerLeft.lowerLeft(newGrassPosition);
+            }
         }
     }
 
     @Override
     public boolean isOccupied(Vector2d position) {
-        return animals.containsKey(position) || grasses.containsKey(position);
+        return animals.containsKey(position) || grassMap.containsKey(position);
     }
+
 
     @Override
     public WorldElement objectAt(Vector2d position) {
-        if (animals.containsKey(position)) {
-            return animals.get(position);
-        } else {
-            return grasses.get(position);
+        if (super.objectAt(position) == null) {
+            return grassMap.get(position);
+        }
+        else{ return super.objectAt(position); }
+    }
+
+    private void findMapBound(){
+        mapUpperRight = grassBoundUpperRight;
+        mapLowerLeft = grassBoundLowerLeft;
+        for (Vector2d position : animals.keySet()){
+            mapUpperRight = mapUpperRight.upperRight(position);
+            mapLowerLeft = mapLowerLeft.lowerLeft(position);
         }
     }
 
-    public void findMinMaxAnimal() {
-
-        for (Vector2d key : animals.keySet()) {
-            leftdownBoundanimals = key.lowerLeft(leftdownBoundanimals);
-            righttopBoundanimals = key.upperRight(righttopBoundanimals);
-        }
-
+    @Override
+    public Boundary getCurrentBounds() {
+        findMapBound();
+        return new Boundary(mapLowerLeft,mapUpperRight);
     }
 
     @Override
-    protected Vector2d findLowerLeftBound() {
-        findMinMaxAnimal();
-        return leftdownBoundanimals.lowerLeft(leftdownBoundgrass);
-    }
-
-    @Override
-    protected Vector2d findUpperRightBound() {
-        findMinMaxAnimal();
-        return righttopBoundanimals.upperRight(righttopBoundgrass);
-    }
-
-    protected Vector2d getGrassPosition(){
-        return grasses.keySet().iterator().next();
-    }
-
-    @Override
-    public List<WorldElement> getElements(){
-        List<WorldElement> elements = super.getElements();
-        elements.addAll(grasses.values());
+    public Collection<WorldElement> getElements(){
+        Collection<WorldElement> elements = super.getElements();
+        elements.addAll(grassMap.values());
         return elements;
     }
-}
 
+
+}

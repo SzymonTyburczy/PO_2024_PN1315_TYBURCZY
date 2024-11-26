@@ -1,29 +1,32 @@
 package agh.ics.oop.model;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
+import agh.ics.oop.exceptions.IncorrectPositionException;
 import agh.ics.oop.model.util.MapVisualizer;
 
 public abstract class AbstractWorldMap implements WorldMap {
     protected final Map<Vector2d, Animal> animals = new HashMap<>();
     protected final MapVisualizer mapVisualizer = new MapVisualizer(this);
+    protected final List<MapChangeListener>observersList = new ArrayList<>();
 
     public void move(Animal animal, MoveDirection direction) {
-        if (animals.containsKey(animal.getPosition())) {
+        if (this.isOccupied(animal.getPosition())){
             animals.remove(animal.getPosition());
-            animal.move(direction, this);
+            Vector2d oldPosition = animal.getPosition();
+            animal.move(direction,this);
             animals.put(animal.getPosition(), animal);
+            this.notifyAllObservers("animal was moved from position %s to position %s".formatted(oldPosition, animal.getPosition()));
         }
     }
 
-    public boolean place(Animal animal) {
-        if (this.canMoveTo(animal.getPosition())) {
+    public boolean place(Animal animal) throws IncorrectPositionException {
+        if (this.canMoveTo(animal.getPosition())){
             animals.put(animal.getPosition(), animal);
+            this.notifyAllObservers("animal was placed in position %s".formatted(animal.getPosition()));
             return true;
-        } else {
-            return false;
+        }
+        else{
+            throw new IncorrectPositionException(animal.getPosition());
         }
     }
 
@@ -44,21 +47,28 @@ public abstract class AbstractWorldMap implements WorldMap {
     }
 
     @Override
-    public String toString() {
-        Vector2d lowerLeft = findLowerLeftBound();
-        Vector2d upperRight = findUpperRightBound();
-        return mapVisualizer.draw(lowerLeft, upperRight);
+    public  String toString(){
+        return mapVisualizer.draw(this.getCurrentBounds().LowerLeft(), this.getCurrentBounds().UpperRight());
+    }
+    @Override
+    public Collection<WorldElement> getElements() {
+        return new ArrayList<>(animals.values());
     }
 
+    public abstract Boundary getCurrentBounds();
 
-    protected abstract Vector2d findLowerLeftBound();
+    public void addObserver(MapChangeListener observer) {
+        observersList.add(observer);
+    }
 
-    protected abstract Vector2d findUpperRightBound();
+    public void removeObserver(MapChangeListener observer) {
+        observersList.remove(observer);
+    }
 
-
-    @Override
-    public List<WorldElement> getElements() {
-        return new ArrayList<WorldElement>(animals.values());
+    protected void notifyAllObservers(String message) {
+        for(MapChangeListener observer : observersList){
+            observer.mapChanged(this,message);
+        }
     }
 
 }
