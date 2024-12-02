@@ -9,9 +9,9 @@ import agh.ics.oop.exceptions.IncorrectPositionException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Simulation {
+public class Simulation implements Runnable {
     private final List<Animal> animalsList = new ArrayList<>();
-    private List<MoveDirection> movesList;
+    private final List<MoveDirection> movesList;
     private final WorldMap map;
 
     public Simulation(List<Vector2d> startingPositions, List<MoveDirection> moves, WorldMap newMap) {
@@ -41,8 +41,10 @@ public class Simulation {
         for (int i = 0; i < movesList.size(); i++) {
             int animalNumber = i % numberOfAnimals;
             map.move(animalsList.get(animalNumber), movesList.get(i));
-            System.out.println(map);
+//            System.out.println(map);
         }
     }
+
+
 
 }

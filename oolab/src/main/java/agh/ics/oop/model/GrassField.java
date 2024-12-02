@@ -10,6 +10,7 @@ public class GrassField extends AbstractWorldMap implements WorldMap{
     private Vector2d mapLowerLeft;
     private final Random generator = new Random();
 
+
     public GrassField(int grassNumber) {
         int generatorLimit = 1+(int) Math.sqrt(grassNumber*10);
         grassBoundUpperRight = new Vector2d(0,0);
@@ -65,6 +66,5 @@ public class GrassField extends AbstractWorldMap implements WorldMap{
         elements.addAll(grassMap.values());
         return elements;
     }
-
 
 }

@@ -5,6 +5,7 @@ import agh.ics.oop.exceptions.IncorrectPositionException;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.UUID;
 
 /**
  * The interface responsible for interacting with the map of the world.
@@ -47,4 +48,6 @@ public interface WorldMap extends MoveValidator {
     WorldElement objectAt(Vector2d position);
 
     Collection<WorldElement> getElements();
+
+    UUID getId();
 }
