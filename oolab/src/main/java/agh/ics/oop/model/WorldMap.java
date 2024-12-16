@@ -1,10 +1,6 @@
 package agh.ics.oop.model;
-import agh.ics.oop.model.MoveDirection;
-import agh.ics.oop.model.Vector2d;
 import agh.ics.oop.exceptions.IncorrectPositionException;
-
 import java.util.Collection;
-import java.util.List;
 import java.util.UUID;
 
 /**
@@ -50,4 +46,9 @@ public interface WorldMap extends MoveValidator {
     Collection<WorldElement> getElements();
 
     UUID getId();
+
+    void addObserver(MapChangeListener observer);
+
+    Boundary getCurrentBounds();
+
 }

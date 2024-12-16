@@ -19,17 +19,21 @@ public class GrassField extends AbstractWorldMap implements WorldMap{
     }
 
     private void placeGrass(int grassNumber, int generatorLimit) {
-        while (grassMap.size()<grassNumber){
-            int x =generator.nextInt(generatorLimit);
-            int y =generator.nextInt(generatorLimit);
-            Vector2d newGrassPosition = new Vector2d(x,y);
-            if (!grassMap.containsKey(newGrassPosition)){
-                grassMap.put(newGrassPosition,new Grass(newGrassPosition));
+        while (grassMap.size() < grassNumber) {
+            int x = generator.nextInt(generatorLimit);
+            int y = generator.nextInt(generatorLimit);
+            Vector2d newGrassPosition = new Vector2d(x, y);
+            if (!grassMap.containsKey(newGrassPosition)) {
+                grassMap.put(newGrassPosition, new Grass(newGrassPosition));
                 grassBoundUpperRight = grassBoundUpperRight.upperRight(newGrassPosition);
                 grassBoundLowerLeft = grassBoundLowerLeft.lowerLeft(newGrassPosition);
+
+                // Informowanie obserwatorów o zmianie
+                notifyAllObservers("Grass added at position: " + newGrassPosition);
             }
         }
     }
+
 
     @Override
     public boolean isOccupied(Vector2d position) {
@@ -39,11 +43,12 @@ public class GrassField extends AbstractWorldMap implements WorldMap{
 
     @Override
     public WorldElement objectAt(Vector2d position) {
-        if (super.objectAt(position) == null) {
-            return grassMap.get(position);
+        if (animals.containsKey(position)) {
+            return animals.get(position); // Zwierzę ma priorytet
         }
-        else{ return super.objectAt(position); }
+        return grassMap.get(position); // Jeśli brak zwierzęcia, zwróć trawę
     }
+
 
     private void findMapBound(){
         mapUpperRight = grassBoundUpperRight;
