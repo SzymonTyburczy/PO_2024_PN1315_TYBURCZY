@@ -39,11 +39,17 @@ public class Simulation implements Runnable {
     public void run() {
         int numberOfAnimals = animalsList.size();
         for (int i = 0; i < movesList.size(); i++) {
-            int animalNumber = i % numberOfAnimals;
-            map.move(animalsList.get(animalNumber), movesList.get(i));
-//            System.out.println(map);
+            try {
+                Thread.sleep(1000); // Pauza 1000 ms
+                int animalNumber = i % numberOfAnimals;
+                map.move(animalsList.get(animalNumber), movesList.get(i));
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                System.out.println("Simulation interrupted!");
+            }
         }
     }
+
 
 
 
